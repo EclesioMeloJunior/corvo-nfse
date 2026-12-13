@@ -399,6 +399,30 @@ export const envSchema = z
     // A host outside the government used to tell "our network is down" from "the portal is down".
     PORTAL_PROBE_CONTROL_HOST: z.string().trim().min(1).default('1.1.1.1'),
     OPS_ALERT_EMAILS: z.string().optional(),
+    // Business watchdog (worker, hourly): finds stuck payments, notes, webhooks and certificates and e-mails
+    // MONITOR_ALERT_EMAILS (comma-separated; empty = findings are only stored). Off by default.
+    MONITOR_ENABLED: booleanFromEnv.default(false),
+    MONITOR_ALERT_EMAILS: z.string().optional(),
+    MONITOR_REPEAT_HOURS: z.coerce.number().int().positive().default(6),
+    MONITOR_PIX_PENDING_MINUTES: z.coerce.number().int().positive().default(60),
+    MONITOR_STUCK_INVOICE_MINUTES: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(60),
+    MONITOR_QUEUE_STALE_MINUTES: z.coerce.number().int().positive().default(30),
+    MONITOR_REJECTION_RATE_PERCENT: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(100)
+      .default(30),
+    MONITOR_REJECTION_MIN_INVOICES: z.coerce
+      .number()
+      .int()
+      .positive()
+      .default(5),
+    MONITOR_CERT_EXPIRY_DAYS: z.coerce.number().int().positive().default(15),
     /**
      * Optional backup route to the government: an HTTP CONNECT proxy (`http://user:pass@host:port`) that
      * runs OUTSIDE our host. Used only while the connection monitor says our network cannot reach the
@@ -481,6 +505,8 @@ export const envSchema = z
     SENTRY_RELEASE: z.string().min(1).optional(),
     SENTRY_ERROR_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(1),
     SENTRY_DEBUG: booleanFromEnv.default(false),
+    /** Sentry Cron Monitor slug for the hourly job heartbeat. Empty = no check-in. */
+    SENTRY_CRON_MONITOR_SLUG: z.string().trim().optional(),
     /** Lifecycle e-mails to the workspace owners. The master switch turns all off; each kind has its own. */
     LIFECYCLE_EMAILS_ENABLED: booleanFromEnv.default(true),
     LIFECYCLE_EMAIL_FIRST_INVOICE: booleanFromEnv.default(true),
