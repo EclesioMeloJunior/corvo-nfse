@@ -3648,7 +3648,7 @@
   },
   "LandingIntegrations": {
     "title": "Vendeu online? A nota sai sozinha.",
-    "description": "São {count} plataformas, de Mercado Pago e Stripe a Hotmart e Kiwify. Conecte a sua e a Corvo emite a NFS-e de cada pagamento aprovado, com os dados do cliente e do produto. Sem código e sem planilha.",
+    "description": "São {count} plataformas, de Stripe a Hotmart e Kiwify. Conecte a sua e a Corvo emite a NFS-e de cada pagamento aprovado, com os dados do cliente e do produto. Sem código e sem planilha. {soon} em breve.",
     "steps": {
       "connect": {
         "title": "Conecte a plataforma",
@@ -3666,7 +3666,7 @@
     "platforms": {
       "woovi": "Cobranças Pix",
       "abacatepay": "Pix, cartão e boleto",
-      "moreLead": "+ Mercado Pago, Stripe, Hotmart e mais {count}.",
+      "moreLead": "+ Stripe, Hotmart e mais {count}.",
       "moreCta": "Ver todas as integrações"
     },
     "invoice": {
@@ -3711,7 +3711,7 @@
       },
       "payments": {
         "q": "Com quais plataformas de pagamento a Corvo se integra?",
-        "a": "A Corvo se integra com Mercado Pago, Stripe, Asaas, Pagar.me, Woovi, AbacatePay e PushinPay (pagamentos), e com Hotmart, Kiwify, Eduzz e Monetizze (infoprodutos). Cada pagamento aprovado vira uma NFS-e sozinho, sem código. Se houver reembolso, a nota pode ser cancelada sozinha, se você ativar essa regra.",
+        "a": "A Corvo se integra com Stripe, Woovi, AbacatePay e PushinPay (pagamentos), e com Hotmart e Kiwify (infoprodutos). Mercado Pago, Asaas, Pagar.me, Eduzz e Monetizze chegam em breve. Cada pagamento aprovado vira uma NFS-e sozinho, sem código. Se houver reembolso, a nota pode ser cancelada sozinha, se você ativar essa regra.",
         "link": "Ver como conectar"
       },
       "sdks": {

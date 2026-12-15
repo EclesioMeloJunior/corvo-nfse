@@ -3648,7 +3648,7 @@
   },
   "LandingIntegrations": {
     "title": "Sold online? The invoice issues itself.",
-    "description": "{count} platforms, from Mercado Pago and Stripe to Hotmart and Kiwify. Connect yours and Corvo issues the NFS-e for every approved payment, with the customer and product details. No code, no spreadsheet.",
+    "description": "{count} platforms, from Stripe to Hotmart and Kiwify. Connect yours and Corvo issues the NFS-e for every approved payment, with the customer and product details. No code, no spreadsheet. {soon} coming soon.",
     "steps": {
       "connect": {
         "title": "Connect the platform",
@@ -3666,7 +3666,7 @@
     "platforms": {
       "woovi": "Pix charges",
       "abacatepay": "Pix, card and boleto",
-      "moreLead": "+ Mercado Pago, Stripe, Hotmart and {count} more.",
+      "moreLead": "+ Stripe, Hotmart and {count} more.",
       "moreCta": "See all integrations"
     },
     "invoice": {
@@ -3711,7 +3711,7 @@
       },
       "payments": {
         "q": "Which payment platforms does Corvo integrate with?",
-        "a": "Corvo integrates with Mercado Pago, Stripe, Asaas, Pagar.me, Woovi, AbacatePay and PushinPay (payments), and with Hotmart, Kiwify, Eduzz and Monetizze (info products). Every approved payment becomes an NFS-e on its own, with no code. If there is a refund, the invoice can be cancelled on its own, if you turn that rule on.",
+        "a": "Corvo integrates with Stripe, Woovi, AbacatePay and PushinPay (payments), and with Hotmart and Kiwify (info products). Mercado Pago, Asaas, Pagar.me, Eduzz and Monetizze are coming soon. Every approved payment becomes an NFS-e on its own, with no code. If there is a refund, the invoice can be cancelled on its own, if you turn that rule on.",
         "link": "See how to connect"
       },
       "sdks": {
