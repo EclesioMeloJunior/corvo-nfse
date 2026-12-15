@@ -34,7 +34,7 @@ const params = (locale: string) => ({ params: Promise.resolve({ locale }) });
 
 function jsonLd(html: string) {
   const raw = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1].replace(/&quot;/g, '"');
-  return JSON.parse(raw) as { "@graph": Record<string, any>[] };
+  return JSON.parse(raw) as { "@graph": Record<string, unknown>[] };
 }
 
 describe("pricing page", () => {
