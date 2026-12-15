@@ -108,6 +108,7 @@ const isPublicPath = (logicalPath: string) =>
   logicalPath.startsWith("/app") ||
   logicalPath === "/docs" ||
   logicalPath.startsWith("/docs/") ||
+  logicalPath.startsWith("/integrations/") ||
   logicalPath === "/blog" ||
   logicalPath.startsWith("/blog/");
 

@@ -4924,11 +4924,11 @@
   "IntegrationsPage": {
     "meta": {
       "title": "Integrações de pagamento e infoprodutos",
-      "description": "Conecte Mercado Pago, Stripe, Asaas, Pagar.me, Woovi, AbacatePay, PushinPay, Hotmart, Kiwify, Eduzz ou Monetizze. Pagou, a Corvo emite a nota. Reembolsou, ela cancela."
+      "description": "Conecte Stripe, Woovi, AbacatePay, PushinPay, Hotmart ou Kiwify. Pagou, a Corvo emite a nota. Reembolsou, ela cancela. Mercado Pago, Asaas, Pagar.me, Eduzz e Monetizze em breve."
     },
     "crumb": "Integrações",
     "hero": {
-      "eyebrow": "Integrações · {count} plataformas",
+      "eyebrow": "Integrações · {count} no ar, {soon} em breve",
       "title": "Conecte onde você recebe. A nota sai a cada venda paga.",
       "lead": "Copie um endereço, cole na sua plataforma e pronto. Pagou, a Corvo emite. Reembolsou, a Corvo cancela, se você ligar essa regra.",
       "cta": "Conectar minha plataforma",
@@ -4938,7 +4938,9 @@
       "title": "Todas as integrações",
       "groupLabel": "Filtrar por tipo",
       "connect": "Conectar {name}",
-      "cancelNote": "O cancelamento automático é uma regra que você liga em cada conexão."
+      "cancelNote": "O cancelamento automático é uma regra que você liga em cada conexão. As integrações marcadas como \"Em breve\" ainda não estão no ar.",
+    "soon": "Em breve",
+    "details": "Ver como funciona"
     },
     "filters": {
       "all": "Todas ({count})",
@@ -5060,7 +5062,7 @@
         },
         "dispute": {
           "title": "Chargeback e disputa",
-          "body": "Na maioria das plataformas a venda só fica marcada e você decide. Na Hotmart e na Eduzz, o chargeback conta como reembolso."
+          "body": "Na maioria das plataformas a venda só fica marcada e você decide. Na Hotmart, o chargeback conta como reembolso."
         },
         "pending": {
           "title": "Faltou CPF ou CNPJ",
@@ -5068,7 +5070,7 @@
         },
         "share": {
           "title": "Total ou só a sua parte",
-          "body": "Em Hotmart, Kiwify, Eduzz e Monetizze você escolhe: nota pelo valor total ou só pela sua parte."
+          "body": "Na Hotmart e na Kiwify você escolhe: nota pelo valor total ou só pela sua parte."
         },
         "once": {
           "title": "Nunca em dobro",
@@ -5085,7 +5087,7 @@
       "steps": {
         "copy": {
           "title": "Copie um conector parecido",
-          "body": "Hotmart e Kiwify para infoprodutos; Stripe e Mercado Pago para pagamentos."
+          "body": "Hotmart e Kiwify para infoprodutos; Stripe para pagamentos."
         },
         "test": {
           "title": "Teste com os exemplos da documentação",
@@ -5103,6 +5105,125 @@
       "api": "Ver a API",
       "request": "Pedir uma integração",
       "subject": "Quero uma integração na Corvo"
+    }
+  },
+  "IntegrationPage": {
+    "hero": {
+      "eyebrow": "Integração · {name}",
+      "cta": "Conectar {name}",
+      "docs": "Ver na documentação"
+    },
+    "who": {
+      "title": "Para quem é"
+    },
+    "how": {
+      "title": "Como funciona",
+      "steps": {
+        "connect": {
+          "title": "Conecte {name}"
+        },
+        "paid": {
+          "title": "A venda é paga",
+          "body": "{emit}. A Corvo monta a NFS-e, assina com o certificado A1 da empresa e envia à Receita."
+        },
+        "refund": {
+          "title": "Reembolso",
+          "body": "{cancel}. O cancelamento automático é uma regra que você liga em cada conexão."
+        }
+      }
+    },
+    "events": {
+      "title": "O que a Corvo faz em cada aviso",
+      "emit": "Emite a nota",
+      "cancel": "Cancela ou marca",
+      "extra": "Bom saber",
+      "verify": "Como o aviso é conferido"
+    },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "items": {
+        "certificate": {
+          "q": "Preciso de certificado digital para emitir a nota das vendas da {name}?",
+          "a": "Sim. A Corvo assina cada NFS-e com o certificado A1 da empresa, que você envia uma vez. A Corvo não emite a nota sem ele."
+        },
+        "refund": {
+          "q": "E se a venda for reembolsada?",
+          "a": "{cancel}. O cancelamento automático é uma regra que você liga em cada conexão."
+        },
+        "mei": {
+          "q": "Funciona para MEI?",
+          "a": "Sim. A Corvo atende empresas MEI e Simples Nacional."
+        },
+        "pending": {
+          "q": "E se faltar o CPF ou o CNPJ do cliente?",
+          "a": "A venda espera em Vendas pendentes até você completar os dados. Depois, a nota sai."
+        },
+        "twice": {
+          "q": "A nota pode sair em dobro?",
+          "a": "Não. O mesmo aviso chegando duas vezes gera uma nota só."
+        },
+        "verify": {
+          "q": "Como a Corvo sabe que o aviso é mesmo da {name}?",
+          "a": "{verify}"
+        }
+      }
+    },
+    "cta": {
+      "title": "Conecte {name} e pare de emitir nota na mão",
+      "body": "Crie a conta, escolha a empresa e cole o endereço do webhook. As 5 primeiras notas são grátis.",
+      "start": "Começar agora",
+      "docs": "Documentação das integrações",
+      "back": "Ver todas as integrações"
+    },
+    "platforms": {
+      "stripe": {
+        "title": "Nota fiscal automática no Stripe",
+        "desc": "Conecte o Stripe à Corvo e emita a NFS-e de cada cobrança paga, sem código. Reembolso cancela a nota se você ligar a regra. Para MEI e Simples Nacional.",
+        "lead": "Conecte o Stripe e a Corvo emite a NFS-e de cada cobrança paga. Reembolsou, ela cancela a nota, se você ligar essa regra.",
+        "who": "Para quem recebe pelo Stripe e precisa emitir NFS-e, como MEI ou empresa do Simples Nacional.",
+        "connect": "Na Corvo, escolha o Stripe e a empresa. Copie o endereço do webhook e cadastre no Stripe, em Desenvolvedores > Webhooks, com os eventos charge.succeeded, charge.refunded e charge.dispute.created. Cole na Corvo o segredo de assinatura (whsec). A chave restrita é opcional: só de leitura, serve para buscar CPF/CNPJ, e-mail e itens.",
+        "verify": "A Corvo confere a assinatura do Stripe (cabeçalho Stripe-Signature, com o segredo whsec) e o segredo que vai no endereço do webhook. Aviso sem assinatura válida é recusado."
+      },
+      "woovi": {
+        "title": "Nota fiscal automática na Woovi",
+        "desc": "Conecte a Woovi à Corvo e emita a NFS-e de cada cobrança Pix paga, sem código. Devolução total do Pix cancela a nota. Para MEI e Simples Nacional.",
+        "lead": "Conecte a Woovi e a Corvo emite a NFS-e de cada cobrança Pix paga. Devolveu o Pix inteiro, ela cancela a nota, se você ligar essa regra.",
+        "who": "Para quem cobra por Pix pela Woovi, inclusive no Pix Automático (assinaturas), e precisa emitir NFS-e.",
+        "connect": "Na Corvo, escolha a Woovi e a empresa. Na Woovi, crie um webhook com o endereço da conexão e o evento de cobrança paga (OPENPIX:CHARGE_COMPLETED). Para cancelar a nota na devolução, marque PIX_TRANSACTION_REFUND_SENT_CONFIRMED; no Pix Automático, marque PIX_AUTOMATIC_COBR_COMPLETED. Adicione o cabeçalho Authorization com o token que a Corvo mostra.",
+        "verify": "A Corvo confere o token do cabeçalho Authorization e, quando a Woovi manda, a assinatura digital do aviso com a chave pública da Woovi."
+      },
+      "abacatepay": {
+        "title": "Nota fiscal automática na AbacatePay",
+        "desc": "Conecte a AbacatePay à Corvo e emita a NFS-e de cada pagamento concluído em Pix, cartão ou boleto, sem código. Reembolso cancela a nota. MEI e Simples.",
+        "lead": "Conecte a AbacatePay e a Corvo emite a NFS-e de cada pagamento concluído. Reembolsou, ela cancela a nota, se você ligar essa regra.",
+        "who": "Para quem recebe por Pix, cartão ou boleto na AbacatePay, no checkout ou na cobrança transparente, e precisa emitir NFS-e.",
+        "connect": "Na Corvo, escolha a AbacatePay e a empresa. Se quiser o CPF/CNPJ completo e o nome dos produtos, cole a chave de API. Na AbacatePay, em Integração, crie um webhook com o endereço da conexão e o Secret que a Corvo gera, e marque checkout.completed e transparent.completed. Para reembolso e contestação chegarem à Corvo, marque também checkout.refunded, transparent.refunded, checkout.disputed e transparent.disputed.",
+        "verify": "A Corvo confere o segredo que vai no endereço do webhook e a assinatura do aviso. Aviso sem assinatura válida é recusado."
+      },
+      "pushinpay": {
+        "title": "Nota fiscal automática na PushinPay",
+        "desc": "Conecte a PushinPay à Corvo e emita a NFS-e de cada cobrança paga em Pix, boleto ou Pix recorrente, sem código. Para MEI e Simples Nacional.",
+        "lead": "Conecte a PushinPay e a Corvo emite a NFS-e de cada cobrança paga. Se a cobrança for cancelada depois de paga, ela cancela a nota, se você ligar essa regra.",
+        "who": "Para quem cobra por Pix, boleto ou Pix recorrente na PushinPay e precisa emitir NFS-e.",
+        "connect": "Na Corvo, escolha a PushinPay e a empresa. A Corvo gera o endereço do webhook e um token, mostrado uma única vez. Passe o endereço como webhook_url ao criar cada cobrança e, no painel da PushinPay, configure o cabeçalho x-corvo-token com esse token.",
+        "verify": "A PushinPay não assina os avisos. A Corvo confere o segredo que vai no endereço do webhook e o token do cabeçalho x-corvo-token."
+      },
+      "hotmart": {
+        "title": "Nota fiscal automática na Hotmart",
+        "desc": "Conecte a Hotmart à Corvo e emita a NFS-e de cada compra aprovada, sem código. Reembolso ou chargeback cancela a nota. Para MEI e Simples Nacional.",
+        "lead": "Conecte a Hotmart e a Corvo emite a NFS-e de cada compra aprovada. Reembolso ou chargeback, ela cancela a nota, se você ligar essa regra.",
+        "who": "Para produtores que vendem na Hotmart e emitem a nota das próprias vendas. Se a Hotmart é quem emite a nota da venda, a Corvo não emite: a venda fica bloqueada.",
+        "connect": "Na Corvo, escolha a Hotmart e a empresa. Na Hotmart, em Ferramentas > Webhook, cadastre o endereço da conexão para todos os produtos e marque compra aprovada, compra completa, reembolso, chargeback e protesto. Copie o hottok e cole na Corvo. Depois, envie um teste pela Hotmart.",
+        "verify": "A Hotmart não assina o aviso. A Corvo confere o hottok (cabeçalho X-HOTMART-HOTTOK) e o segredo que vai no endereço do webhook."
+      },
+      "kiwify": {
+        "title": "Nota fiscal automática na Kiwify",
+        "desc": "Conecte a Kiwify à Corvo e emita a NFS-e de cada compra aprovada, sem código. Reembolso cancela a nota se você ligar a regra. Para MEI e Simples Nacional.",
+        "lead": "Conecte a Kiwify e a Corvo emite a NFS-e de cada compra aprovada. Reembolsou, ela cancela a nota, se você ligar essa regra.",
+        "who": "Para produtores que vendem na Kiwify e precisam emitir a nota das próprias vendas, como MEI ou empresa do Simples Nacional.",
+        "connect": "Na Corvo, escolha a Kiwify e a empresa. Na Kiwify, em Apps > Webhooks, crie um webhook com o endereço da conexão, sem vendas de afiliado nem de coprodução. Escolha um token, cole o mesmo na Corvo e marque Compra aprovada, Compra reembolsada e Chargeback.",
+        "verify": "A Kiwify assina o aviso com o seu token (HMAC-SHA1). A Corvo confere essa assinatura e o segredo que vai no endereço do webhook."
+      }
     }
   },
   "NfePage": {

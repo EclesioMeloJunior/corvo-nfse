@@ -6,6 +6,9 @@ import { faqMarkdown } from "@/lib/landing-faq";
 import { nfeProductionEnabled } from "@/lib/nfe-availability";
 import { AVULSO_MIN_UNITS, AVULSO_UNIT_CENTS, PLANS } from "@/lib/plans-catalog";
 import { PRICING_PATH, brl } from "@/lib/pricing-page";
+import en from "@/messages/en.json";
+import pt from "@/messages/pt.json";
+import { LIVE_INTEGRATIONS } from "@/lib/integrations-catalog";
 import { SITE_COPY, SITE_URL, type SeoLocale, pageUrl } from "@/lib/seo";
 
 /**
@@ -144,8 +147,18 @@ export const LLMS_PATHS: Record<SeoLocale, { index: string; full: string }> = {
   pt: { index: `${SITE_URL}/pt/llms.txt`, full: `${SITE_URL}/pt/llms-full.txt` },
 };
 
+const MESSAGES = { en, pt };
 const allSlugs = () => DOC_GROUPS.flatMap((group) => group.slugs);
 const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
+
+/** One line per live integration page (the title and description are the ones the page shows in search). */
+function integrationPages(locale: SeoLocale): string[] {
+  const messages = (MESSAGES[locale] as unknown as { IntegrationPage: { platforms: Record<string, { title: string; desc: string }> } }).IntegrationPage;
+  return LIVE_INTEGRATIONS.map((platform) => {
+    const page = messages.platforms[platform.id];
+    return `- [${page.title}](${pageUrl(locale, `/integrations/${platform.id}`)}): ${oneLine(page.desc)}`;
+  });
+}
 
 /** One line per blog post, plus the index. The blog is written in Portuguese for both llms.txt files. */
 function blogGuides(locale: SeoLocale): string[] {
@@ -179,6 +192,7 @@ export function buildLlmsTxt(locale: SeoLocale): string {
   return [
     (locale === "en" ? enIntro : ptIntro)(nfeProductionEnabled()),
     `## ${labels.docs}\n\n${docs.join("\n")}`,
+    `## ${locale === "en" ? "Integrations" : "Integrações"}\n\n${integrationPages(locale).join("\n")}`,
     `## ${locale === "en" ? "Guides (blog, in Portuguese)" : "Guias (blog)"}\n\n${blogGuides(locale).join("\n")}`,
     `## ${labels.faq}\n\n${faqMarkdown(locale)}`,
     `## ${labels.optional}\n\n${optional.join("\n")}`,
