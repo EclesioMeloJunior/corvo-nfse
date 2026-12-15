@@ -1111,6 +1111,88 @@
       "avulsoCompanies": "Sem plano: 1 empresa. Os planos recorrentes têm empresas ilimitadas."
     }
   },
+  "PricingPage": {
+    "meta": {
+      "title": "Preço da API de NFS-e e nota fiscal: planos",
+      "description": "Preço da API de nota fiscal (NFS-e, NF-e, NFC-e): planos de {from} a {to} por mês, notas avulsas a {unit} e 5 notas grátis. Cartão ou Pix."
+    },
+    "crumb": "Preços",
+    "hero": {
+      "eyebrow": "PREÇOS",
+      "title": "Preço da API de nota fiscal da Corvo",
+      "lead": "Escolha um plano mensal ou anual, ou compre só as notas que usar. NFS-e, NF-e e NFC-e usam o mesmo crédito. As 5 primeiras notas são grátis.",
+      "cta": "Começar grátis",
+      "docs": "Ver a documentação"
+    },
+    "plans": {
+      "title": "Planos",
+      "lead": "Planos de {from} a {to} por mês. No plano anual você paga 12 meses de uma vez e tem 30% de desconto.",
+      "notes": "{count} notas por mês",
+      "monthly": "{price} por mês",
+      "annual": "{price} por mês no plano anual",
+      "annualTotal": "{total} cobrados uma vez por ano",
+      "listLabel": "Planos da Corvo"
+    },
+    "extras": {
+      "title": "Notas grátis, avulsas e de teste",
+      "items": {
+        "free": {
+          "title": "5 notas grátis",
+          "body": "Cada pessoa recebe 5 notas de produção, uma única vez, sem cartão e sem plano."
+        },
+        "avulso": {
+          "title": "Notas avulsas",
+          "body": "Sem plano e sem mensalidade: {price} por nota, a partir de {min} notas. As notas não expiram."
+        },
+        "test": {
+          "title": "Ambiente de teste",
+          "body": "As notas de teste (homologação) são grátis, sem limite e não usam notas."
+        }
+      }
+    },
+    "counts": {
+      "title": "O que conta como uma nota",
+      "body": "Cada NFS-e, NF-e ou NFC-e autorizada em produção usa uma nota. Se a emissão for rejeitada ou falhar, a nota volta para o saldo. Cancelar uma nota já emitida não devolve a nota."
+    },
+    "payment": {
+      "title": "Como pagar",
+      "body": "Com cartão ou Pix. O plano mensal renova sozinho, no cartão ou no Pix Automático. O plano anual e as notas avulsas são pagos uma vez, no cartão ou no Pix. O plano só ativa depois que o pagamento é confirmado."
+    },
+    "faq": {
+      "title": "Perguntas sobre preços",
+      "items": {
+        "cost": {
+          "q": "Quanto custa emitir nota fiscal pela Corvo?",
+          "a": "Os planos custam de {from} a {to} por mês e incluem de {minNotes} a {maxNotes} notas por mês. Sem plano, cada nota avulsa custa {unit}, a partir de {min} notas. As 5 primeiras notas são grátis, sem cartão. Não há cobrança de excedente."
+        },
+        "counts": {
+          "q": "O que conta como uma nota?",
+          "a": "Cada NFS-e, NF-e ou NFC-e autorizada em produção usa uma nota. Se a emissão for rejeitada ou falhar, a nota volta para o saldo. Cancelar uma nota já emitida não devolve a nota."
+        },
+        "test": {
+          "q": "As notas de teste contam?",
+          "a": "Não. O ambiente de teste (homologação) é grátis, sem limite e não usa notas. As notas de teste não têm valor fiscal."
+        },
+        "limit": {
+          "q": "O que acontece se acabar o limite?",
+          "a": "A emissão é bloqueada até o plano renovar, você trocar de plano ou comprar notas avulsas. Nada é cobrado a mais por conta própria. As notas do plano não passam para o mês seguinte. As avulsas não expiram e são usadas depois das notas do plano."
+        },
+        "cancel": {
+          "q": "Posso cancelar?",
+          "a": "Sim. O cancelamento vale ao final do período já pago, sem ajuste proporcional, e você mantém o plano até lá. No Pix Automático, cancelar pelo painel interrompe as próximas cobranças."
+        },
+        "pay": {
+          "q": "Como posso pagar?",
+          "a": "Com cartão ou Pix. O plano mensal renova sozinho, no cartão ou no Pix Automático. O plano anual (30% de desconto) e as notas avulsas são pagos uma vez, por Pix ou cartão."
+        }
+      }
+    },
+    "cta": {
+      "title": "Comece com 5 notas grátis",
+      "body": "Crie a conta, cadastre a empresa e emita sem cartão. Quando precisar de mais, escolha um plano ou compre notas avulsas.",
+      "button": "Começar grátis"
+    }
+  },
   "Flow": {
     "eyebrow": "COMO FUNCIONA",
     "title": "Da sua aplicação à nota fiscal.",

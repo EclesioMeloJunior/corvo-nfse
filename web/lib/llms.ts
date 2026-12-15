@@ -4,6 +4,8 @@ import { DOC_GROUPS, getDocsTree } from "@/lib/docs/registry";
 import { sectionToMarkdown } from "@/lib/docs/to-markdown";
 import { faqMarkdown } from "@/lib/landing-faq";
 import { nfeProductionEnabled } from "@/lib/nfe-availability";
+import { AVULSO_MIN_UNITS, AVULSO_UNIT_CENTS, PLANS } from "@/lib/plans-catalog";
+import { PRICING_PATH, brl } from "@/lib/pricing-page";
 import { SITE_COPY, SITE_URL, type SeoLocale, pageUrl } from "@/lib/seo";
 
 /**
@@ -127,6 +129,16 @@ const LABELS: Record<SeoLocale, Labels> = {
   },
 };
 
+/** One line about the pricing page, with the plans read from the same catalog the page shows. */
+function pricingLine(locale: SeoLocale): string {
+  const pt = locale === "pt";
+  const plans = PLANS.map((plan) => `${plan.slug.charAt(0).toUpperCase()}${plan.slug.slice(1)} ${brl(plan.monthlyCents)}/${pt ? "mês" : "month"} (${plan.credits} ${pt ? "notas" : "invoices"})`).join(", ");
+  const url = pageUrl(locale, PRICING_PATH);
+  return pt
+    ? `- [Preços](${url}): planos ${plans}; 30% de desconto no anual; notas avulsas a ${brl(AVULSO_UNIT_CENTS)} (mínimo ${AVULSO_MIN_UNITS}); as 5 primeiras notas são grátis.`
+    : `- [Pricing](${url}): plans ${plans}; 30% off annually; single invoices at ${brl(AVULSO_UNIT_CENTS)} (minimum ${AVULSO_MIN_UNITS}); the first 5 invoices are free.`;
+}
+
 export const LLMS_PATHS: Record<SeoLocale, { index: string; full: string }> = {
   en: { index: `${SITE_URL}/llms.txt`, full: `${SITE_URL}/llms-full.txt` },
   pt: { index: `${SITE_URL}/pt/llms.txt`, full: `${SITE_URL}/pt/llms-full.txt` },
@@ -151,6 +163,7 @@ export function buildLlmsTxt(locale: SeoLocale): string {
   const other: SeoLocale = locale === "en" ? "pt" : "en";
   const docs = [
     `- [${labels.intro}](${pageUrl(locale, "/docs")})`,
+    pricingLine(locale),
     ...allSlugs().map((slug) => {
       const page = tree.pages[slug];
       const description = page.description ? `: ${oneLine(page.description)}` : "";

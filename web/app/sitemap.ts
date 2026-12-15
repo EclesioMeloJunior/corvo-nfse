@@ -27,6 +27,7 @@ export const LAST_MODIFIED = {
 export const PAGES: SitemapPage[] = [
   { path: "", changeFrequency: "weekly", priority: 1, lastModified: LAST_MODIFIED.marketing },
   { path: "/start", changeFrequency: "monthly", priority: 0.9, lastModified: LAST_MODIFIED.marketing },
+  { path: "/pricing", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-15" },
   { path: "/integrations", changeFrequency: "monthly", priority: 0.8, lastModified: LAST_MODIFIED.products },
   { path: "/nf-e", changeFrequency: "monthly", priority: 0.7, lastModified: LAST_MODIFIED.products },
   { path: "/nfc-e", changeFrequency: "monthly", priority: 0.7, lastModified: LAST_MODIFIED.products },
