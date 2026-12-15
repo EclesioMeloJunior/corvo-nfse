@@ -145,6 +145,19 @@ function blogGuides(locale: SeoLocale): string[] {
   ];
 }
 
+/** Landing pages for two searches: invoices through an AI assistant and NFS-e for an accounting firm's clients. */
+function productPages(locale: SeoLocale): string[] {
+  return locale === "en"
+    ? [
+        `- [Issue invoices with AI (MCP)](${pageUrl(locale, "/ai")}): connect Claude Code, Cursor or another MCP client and ask for an NFS-e in a chat; you check the data and confirm.`,
+        `- [For accountants (office mode)](${pageUrl(locale, "/accountants")}): one procurator certificate issues NFS-e for many client companies that granted an electronic power of attorney; NFS-e only, off by default.`,
+      ]
+    : [
+        `- [Nota fiscal com IA (MCP)](${pageUrl(locale, "/ai")}): conecte o Claude Code, o Cursor ou outro cliente MCP e peça a NFS-e numa conversa; você confere os dados e confirma.`,
+        `- [Para contadores (modo escritório)](${pageUrl(locale, "/accountants")}): um certificado de procurador emite NFS-e de várias empresas clientes que deram procuração eletrônica; só NFS-e, desligado por padrão.`,
+      ];
+}
+
 export function buildLlmsTxt(locale: SeoLocale): string {
   const tree = getDocsTree(locale)!;
   const labels = LABELS[locale];
@@ -166,6 +179,7 @@ export function buildLlmsTxt(locale: SeoLocale): string {
   return [
     (locale === "en" ? enIntro : ptIntro)(nfeProductionEnabled()),
     `## ${labels.docs}\n\n${docs.join("\n")}`,
+    `## ${locale === "en" ? "Product pages" : "Páginas do produto"}\n\n${productPages(locale).join("\n")}`,
     `## ${locale === "en" ? "Guides (blog, in Portuguese)" : "Guias (blog)"}\n\n${blogGuides(locale).join("\n")}`,
     `## ${labels.faq}\n\n${faqMarkdown(locale)}`,
     `## ${labels.optional}\n\n${optional.join("\n")}`,

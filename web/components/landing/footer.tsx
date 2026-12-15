@@ -47,6 +47,18 @@ export function Footer() {
               {t("nfce")}
             </Link>
             <Link
+              href={`/${locale}/ai`}
+              className="hover:text-text-2 transition-colors"
+            >
+              {t("ai")}
+            </Link>
+            <Link
+              href={`/${locale}/accountants`}
+              className="hover:text-text-2 transition-colors"
+            >
+              {t("accountants")}
+            </Link>
+            <Link
               href={`/${locale}/docs`}
               className="hover:text-text-2 transition-colors"
             >
