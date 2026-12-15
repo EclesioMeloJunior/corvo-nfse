@@ -38,6 +38,8 @@ export const PAGES: SitemapPage[] = [
   })),
   { path: "/nf-e", changeFrequency: "monthly", priority: 0.7, lastModified: LAST_MODIFIED.products },
   { path: "/nfc-e", changeFrequency: "monthly", priority: 0.7, lastModified: LAST_MODIFIED.products },
+  { path: "/ai", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-15" },
+  { path: "/accountants", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-15" },
   { path: "/docs", changeFrequency: "weekly", priority: 0.9, lastModified: LAST_MODIFIED.docs },
   { path: "/api-docs", changeFrequency: "weekly", priority: 0.9, lastModified: LAST_MODIFIED.docs },
   ...DOC_SLUGS.map((slug) => ({
