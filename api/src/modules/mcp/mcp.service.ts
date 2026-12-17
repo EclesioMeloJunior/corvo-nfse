@@ -182,6 +182,10 @@ import {
   createAccountantPackageSendHandler,
 } from './tools/accountant-package-send.tool';
 import {
+  NFE_MARKETPLACE_LIST_TOOL,
+  createNfeMarketplaceListHandler,
+} from './tools/nfe-marketplace.tools';
+import {
   SERVICE_FAVORITE_CREATE_TOOL,
   SERVICE_FAVORITE_DELETE_TOOL,
   SERVICE_FAVORITE_LIST_TOOL,
@@ -198,6 +202,7 @@ import {
   createServiceProfileListHandler,
   createServiceProfileUpdateHandler,
 } from './tools/service-profile.tools';
+import { NfeMarketplacesService } from '@/modules/nfe-marketplaces/application/nfe-marketplaces.service';
 import { ServiceFavoritesService } from '@/modules/service-favorites/application/service-favorites.service';
 import { InvoiceOverviewService } from '@/modules/invoice/application/invoice-overview.service';
 import { BillingUsageService } from '@/modules/billing/application/billing-usage.service';
@@ -337,6 +342,8 @@ export class McpService {
     private readonly meiLimit: MeiLimitService,
     private readonly companyBatch: CompanyBatchService,
     private readonly workspaceSettings: WorkspaceSettingsService,
+    // Last of the required ones: some specs fill the constructor by position.
+    private readonly nfeMarketplaces: NfeMarketplacesService,
     @Optional() private readonly rateLimiter?: RedisRateLimiter,
   ) {
     this.server = new McpServer({
@@ -462,6 +469,17 @@ export class McpService {
         ),
         'nfse:read',
         toolPermission(SERVICE_FAVORITE_LIST_TOOL),
+      ),
+    );
+    this.server.registerTool(
+      NFE_MARKETPLACE_LIST_TOOL,
+      this.wrapWithScopeCheck(
+        createNfeMarketplaceListHandler(
+          this.nfeMarketplaces,
+          this.companyService,
+        ),
+        'nfse:read',
+        toolPermission(NFE_MARKETPLACE_LIST_TOOL),
       ),
     );
     for (const [tool, handler] of [
