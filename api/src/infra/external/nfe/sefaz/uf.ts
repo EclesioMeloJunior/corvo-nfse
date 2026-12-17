@@ -12,9 +12,9 @@ export interface UfInfo {
   authorizer55: AuthorityId;
   /**
    * Authority that serves model 65 (NFC-e) for this UF. SP has its own NFC-e services; GO uses
-   * its model 55 services (sources next to ENDPOINTS_65). The other
-   * UFs say SVRS **[não verificado]**; no SVRS model 65 endpoint exists yet, so they fail with
-   * `AuthorityNotConfiguredError` until a UF is added with its own homologation.
+   * its model 55 services and RJ uses SVRS (sources next to ENDPOINTS_65). Other SVRS
+   * assignments are unverified: their NFC-e intake remains blocked by `UF_NOT_ENABLED`
+   * until the state's QR URLs are configured and its own homologation is completed.
    */
   authorizer65: AuthorityId;
   /** Civil offset of the UF (Brazil has no DST since 2019). */

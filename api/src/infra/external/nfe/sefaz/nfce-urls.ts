@@ -24,6 +24,12 @@ export interface NfceUrls {
  * `urlChave` is the state's public consultation entry point (HTTPS redirects to nfeweb.sefaz.go.gov.br).
  * Homologation uses the separate homolog QR host. Opening a URL does not prove QR v3 issuance;
  * the GO runbook records what must still be validated with a credentialed issuer.
+ * RJ: SEFAZ-RJ, indexed manual NFC-e (29/04/2025), sections 2.5 and 2.6:
+ * https://portal.fazenda.rj.gov.br/dfe/wp-content/uploads/sites/17/2023/01/DF-e_NFC-e.pdf
+ * Same consultation URLs in both environments; tpAmb travels in the QR payload.
+ * Rechecked 2026-12-16: the official PDF returns an IP-block notice; a reported July 2026
+ * revision could not be read, so its date and contents are not asserted here.
+ * QR v3 acceptance still requires the RJ homologation runbook.
  */
 export const NFCE_URLS: Partial<Record<Uf, Record<1 | 2, NfceUrls>>> = {
   GO: {
@@ -34,6 +40,16 @@ export const NFCE_URLS: Partial<Record<Uf, Record<1 | 2, NfceUrls>>> = {
     1: {
       qrCode: 'https://nfe.sefaz.go.gov.br/nfeweb/sites/nfce/danfeNFCe',
       urlChave: 'https://www.sefaz.go.gov.br/nfce/consulta',
+    },
+  },
+  RJ: {
+    2: {
+      qrCode: 'https://consultadfe.fazenda.rj.gov.br/consultaNFCe/QRCode',
+      urlChave: 'https://www.fazenda.rj.gov.br/nfce/consulta',
+    },
+    1: {
+      qrCode: 'https://consultadfe.fazenda.rj.gov.br/consultaNFCe/QRCode',
+      urlChave: 'https://www.fazenda.rj.gov.br/nfce/consulta',
     },
   },
   SP: {
