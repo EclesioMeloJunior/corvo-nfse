@@ -1,3 +1,4 @@
+import { ABOUT_PATH } from "@/lib/about";
 import { POSTS, postToMarkdown } from "@/lib/blog/registry";
 import { blogUrl, postUrl } from "@/lib/blog/seo";
 import { DOC_GROUPS, getDocsTree } from "@/lib/docs/registry";
@@ -175,6 +176,7 @@ function blogGuides(locale: SeoLocale): string[] {
 function productPages(locale: SeoLocale): string[] {
   return locale === "en"
     ? [
+        `- [About Corvo: official facts](${pageUrl(locale, ABOUT_PATH)}): what Corvo is, supported documents, who it is and is not for, integration, license, company and pricing.`,
         `- [NFS-e by API and MCP](${pageUrl(locale, "/nfs-e")}): service invoices on the national standard for MEI and Simples Nacional; how asynchronous issuance, webhooks and cancellation work.`,
         `- [Open source: cloud or your own server](${pageUrl(locale, "/open-source")}): Corvo is open source (AGPL-3.0) and can be self-hosted with Docker Compose; a table compares Corvo Cloud with self-hosted (who runs it, billing, requirements, support).`,
         `- [Issue invoices with AI (MCP)](${pageUrl(locale, "/ai")}): connect Claude Code, Cursor or another MCP client and ask for an NFS-e in a chat; you check the data and confirm.`,
@@ -182,6 +184,7 @@ function productPages(locale: SeoLocale): string[] {
         `- [For accountants (office mode)](${pageUrl(locale, "/accountants")}): one procurator certificate issues NFS-e for many client companies that granted an electronic power of attorney; NFS-e only, off by default.`,
       ]
     : [
+        `- [Sobre a Corvo: fatos oficiais](${pageUrl(locale, ABOUT_PATH)}): o que é a Corvo, documentos suportados, para quem é e para quem não é, integração, licença, empresa e preços.`,
         `- [NFS-e por API e MCP](${pageUrl(locale, "/nfs-e")}): nota de serviço no padrão nacional para MEI e Simples Nacional; como funcionam a emissão assíncrona, os webhooks e o cancelamento.`,
         `- [Open source: na nuvem ou no seu servidor](${pageUrl(locale, "/open-source")}): a Corvo é open source (AGPL-3.0) e pode ser hospedada por você com Docker Compose; uma tabela compara a Corvo Cloud com o self-hosted (quem opera, cobrança, requisitos, suporte).`,
         `- [Nota fiscal com IA (MCP)](${pageUrl(locale, "/ai")}): conecte o Claude Code, o Cursor ou outro cliente MCP e peça a NFS-e numa conversa; você confere os dados e confirma.`,
